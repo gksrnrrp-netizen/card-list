@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<title>카드 14장 혜택 체크리스트</title>
+<style>
+:root{
+  --ground:#F6F7F9;
+  --card:#FFFFFF;
+  --fill:#F3F4F6;
+  --text:#111214;
+  --quiet:#6B7078;
+  --faint:#9AA0A8;
+  --key:#000000;
+  --on-key:#FFFFFF;
+  --red:#B3261E;
+  --red-bg:#FCEBE9;
+  --amber:#8A5200;
+  --amber-bg:#FFF1D6;
+  --green:#0F6B3D;
+  --green-bg:#E3F5EB;
+  --r-card:20px;
+  --r-part:12px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#101114;
+    --card:#1B1D22;
+    --fill:rgb(255 255 255 / .07);
+    --text:#F4F5F7;
+    --quiet:#B6BAC4;
+    --faint:#7E8490;
+    --key:#F4F5F7;
+    --on-key:#111214;
+    --red:#FF9B90;
+    --red-bg:rgb(255 98 84 / .16);
+    --amber:#F3C36E;
+    --amber-bg:rgb(243 170 60 / .16);
+    --green:#7BDBA6;
+    --green-bg:rgb(74 200 130 / .16);
+  }
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+[hidden]{ display:none !important; }
+html{ -webkit-text-size-adjust:100%; }
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--text);
+  font-family:Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size:15px;
+  line-height:1.5;
+  font-variant-numeric:tabular-nums;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+  overflow-x:hidden;
+}
+button, input{ font-family:inherit; color:inherit; }
+button{ cursor:pointer; }
+svg{ display:block; }
+
+.wrap{
+  max-width:640px;
+  margin:0 auto;
+  padding:0 16px calc(48px + env(safe-area-inset-bottom));
+  min-width:0;
+}
+
+/* ── 헤더 & 요약 ─────────────────────────── */
+.hero{ padding:calc(22px + env(safe-area-inset-top)) 0 12px; }
+.hero h1{
+  margin:0;
+  font-size:26px;
+  line-height:1.22;
+  font-weight:700;
+  letter-spacing:-.02em;
+  text-wrap:balance;
+}
+.summary{
+  margin-top:14px;
+  background:var(--card);
+  border-radius:var(--r-card);
+  padding:16px 16px 14px;
+}
+.sum-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:8px 12px;
+  flex-wrap:wrap;
+}
+.sum-label{ font-size:14px; font-weight:600; }
+.sum-count{ font-size:14px; font-weight:500; color:var(--quiet); white-space:nowrap; }
+.sum-count b{
+  font-size:28px;
+  font-weight:700;
+  line-height:1;
+  letter-spacing:-.02em;
+  color:var(--text);
+}
+.bar{
+  height:8px;
+  margin-top:12px;
+  border-radius:999px;
+  background:var(--fill);
+  overflow:hidden;
+}
+.bar-fill{
+  height:100%;
+  width:0;
+  border-radius:999px;
+  background:var(--key);
+  transition:width .2s ease-out;
+}
+.hint{ margin:10px 0 0; font-size:12.5px; color:var(--quiet); }
+
+/* ── 컨트롤 (검색·필터) ──────────────────── */
+.controls{
+  position:sticky;
+  top:env(safe-area-inset-top);
+  z-index:20;
+  background:var(--ground);
+  padding:8px 0 10px;
+  margin:0 -16px;
+  padding-left:16px;
+  padding-right:16px;
+}
+.controls-row{ display:flex; flex-direction:column; gap:10px; min-width:0; }
+.search{ position:relative; min-width:0; }
+.search > svg{
+  position:absolute;
+  left:12px;
+  top:50%;
+  transform:translateY(-50%);
+  width:18px;
+  height:18px;
+  color:var(--quiet);
+  pointer-events:none;
+}
+.search input{
+  width:100%;
+  height:46px;
+  padding:0 46px 0 38px;
+  border:0;
+  border-radius:var(--r-part);
+  background:var(--card);
+  color:var(--text);
+  font-size:15px;
+  -webkit-appearance:none;
+  appearance:none;
+  outline:none;
+  transition:box-shadow .15s ease-out;
+}
+.search input::placeholder{ color:var(--faint); }
+.search input::-webkit-search-cancel-button,
+.search input::-webkit-search-decoration{ -webkit-appearance:none; display:none; }
+.search input:focus-visible{ box-shadow:0 0 0 2px var(--key); }
+.search .clear{
+  position:absolute;
+  right:1px;
+  top:1px;
+  width:44px;
+  height:44px;
+  display:grid;
+  place-items:center;
+  border:0;
+  border-radius:var(--r-part);
+  background:transparent;
+  color:var(--quiet);
+  transition:transform .15s ease-out;
+}
+.search .clear:active{ transform:scale(.97); }
+.search .clear svg{ width:18px; height:18px; }
+
+.chips{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  min-width:0;
+  margin:0 -16px;
+  padding:8px 16px 10px;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+.chips::-webkit-scrollbar{ display:none; }
+.chip{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  height:44px;
+  padding:0 14px;
+  border:0;
+  border-radius:999px;
+  background:var(--card);
+  color:var(--text);
+  font-size:13.5px;
+  font-weight:600;
+  white-space:nowrap;
+  transition:transform .15s ease-out, background .15s ease-out, color .15s ease-out;
+}
+.chip .n{ font-size:12.5px; font-weight:500; opacity:.68; }
+.chip:active{ transform:scale(.97); }
+.chip[aria-pressed="true"]{ background:var(--key); color:var(--on-key); }
+.chip[aria-pressed="true"] .n{ opacity:.8; }
+.chip:focus-visible, .clear:focus-visible, .ghost-btn:focus-visible, .btn:focus-visible, .empty-btn:focus-visible{
+  outline:2px solid var(--key);
+  outline-offset:2px;
+}
+
+/* ── 카드 목록 ──────────────────────────── */
+#cards{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:14px;
+  margin-top:4px;
+}
+.card{
+  min-width:0;
+  background:var(--card);
+  border-radius:var(--r-card);
+  padding:18px 16px 16px;
+}
+.card-top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+}
+.card-name{
+  margin:0;
+  min-width:0;
+  font-size:17px;
+  line-height:1.32;
+  font-weight:700;
+  letter-spacing:-.01em;
+  text-wrap:balance;
+}
+.prog{
+  flex:0 0 auto;
+  margin-top:2px;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--quiet);
+  white-space:nowrap;
+}
+.prog.is-done{
+  margin-top:0;
+  padding:3px 8px;
+  border-radius:999px;
+  background:var(--green-bg);
+  color:var(--green);
+}
+.card-meta{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:4px 8px;
+  margin:8px 0 0;
+  font-size:12.5px;
+  line-height:1.4;
+  color:var(--quiet);
+}
+.issuer{ font-weight:600; }
+.alias::before{ content:"· "; }
+.badge{
+  display:inline-flex;
+  align-items:center;
+  height:22px;
+  padding:0 8px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:600;
+  white-space:nowrap;
+}
+.badge.stop{ background:var(--fill); color:var(--quiet); }
+.badge.check{ background:var(--amber-bg); color:var(--amber); }
+.fee{ margin:6px 0 0; font-size:12.5px; color:var(--quiet); }
+
+.spend{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  gap:0 12px;
+  margin:12px 0 0;
+  padding:10px 12px;
+  border-radius:var(--r-part);
+  background:var(--fill);
+  font-size:13px;
+  line-height:1.45;
+}
+.spend dt{
+  padding:2px 0;
+  font-size:12.5px;
+  color:var(--quiet);
+  white-space:nowrap;
+}
+.spend dd{
+  margin:0;
+  min-width:0;
+  padding:2px 0;
+  font-weight:600;
+}
+
+.caution{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  margin:10px 0 0;
+  padding:10px 12px;
+  border-radius:var(--r-part);
+  background:var(--amber-bg);
+  color:var(--amber);
+  font-size:12.5px;
+  font-weight:500;
+  line-height:1.5;
+}
+.caution svg{ flex:0 0 16px; width:16px; height:16px; margin-top:2px; }
+
+.sec-label{
+  margin:16px 0 8px;
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--quiet);
+}
+
+/* ── 체크 항목 ──────────────────────────── */
+.checks{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.check-row{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  min-height:48px;
+  padding:12px;
+  border-radius:var(--r-part);
+  background:var(--fill);
+  cursor:pointer;
+  transition:transform .15s ease-out, opacity .15s ease-out;
+}
+.check-row:active{ transform:scale(.98); }
+.chk{
+  -webkit-appearance:none;
+  appearance:none;
+  flex:0 0 24px;
+  width:24px;
+  height:24px;
+  margin:-1px 0 0;
+  display:grid;
+  place-content:center;
+  border:1.5px solid var(--quiet);
+  border-radius:8px;
+  background:transparent;
+  cursor:pointer;
+  transition:background .15s ease-out, border-color .15s ease-out;
+}
+.chk::after{
+  content:"";
+  width:7px;
+  height:12px;
+  border:solid var(--on-key);
+  border-width:0 2px 2px 0;
+  transform:translateY(-1px) rotate(45deg) scale(0);
+  transition:transform .15s ease-out;
+}
+.chk:checked{ background:var(--key); border-color:var(--key); }
+.chk:checked::after{ transform:translateY(-1px) rotate(45deg) scale(1); }
+.chk:focus-visible{ outline:2px solid var(--key); outline-offset:2px; }
+.check-body{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  flex:1;
+  min-width:0;
+}
+.check-title{
+  font-size:15px;
+  font-weight:600;
+  line-height:1.45;
+  letter-spacing:-.01em;
+}
+.check-subline{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:3px 8px;
+}
+.tag{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  height:22px;
+  padding:0 8px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:600;
+  white-space:nowrap;
+}
+.tag.must{ background:var(--red-bg); color:var(--red); }
+.tag.warn{ background:var(--amber-bg); color:var(--amber); }
+.sub{
+  min-width:0;
+  font-size:12.5px;
+  line-height:1.45;
+  color:var(--quiet);
+}
+.check-row.done .check-title{
+  color:var(--quiet);
+  text-decoration:line-through;
+  text-decoration-thickness:1.5px;
+  transition:color .15s ease-out;
+}
+.check-row.done .check-subline{ opacity:.78; }
+
+/* ── 기본 혜택 (접기/펼치기) ───────────────── */
+.basic{ margin-top:10px; }
+.basic summary{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  min-height:44px;
+  padding:0 2px;
+  border-radius:10px;
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--quiet);
+  cursor:pointer;
+  transition:transform .15s ease-out;
+  -webkit-tap-highlight-color:transparent;
+}
+.basic summary::-webkit-details-marker{ display:none; }
+.basic summary:active{ transform:scale(.98); }
+.basic summary:focus-visible{ outline:2px solid var(--key); outline-offset:2px; }
+.basic summary svg{
+  flex:0 0 18px;
+  width:18px;
+  height:18px;
+  transition:transform .15s ease-out;
+}
+.basic[open] summary svg{ transform:rotate(180deg); }
+.benefits{
+  list-style:none;
+  margin:0;
+  padding:0 2px 4px;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  font-size:13.5px;
+  line-height:1.5;
+}
+
+/* ── 갱신월 메모 ─────────────────────────── */
+.note-field{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin-top:10px;
+}
+.note-label{ font-size:12.5px; font-weight:600; color:var(--quiet); }
+.note-input{
+  width:100%;
+  height:44px;
+  padding:0 12px;
+  border:0;
+  border-radius:var(--r-part);
+  background:var(--fill);
+  color:var(--text);
+  font-size:14px;
+  -webkit-appearance:none;
+  appearance:none;
+  outline:none;
+  transition:box-shadow .15s ease-out;
+}
+.note-input::placeholder{ color:var(--faint); }
+.note-input:focus-visible{ box-shadow:0 0 0 2px var(--key); }
+
+/* ── 빈 상태 ────────────────────────────── */
+.empty{
+  grid-column:1 / -1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  padding:28px 20px;
+  border-radius:var(--r-card);
+  background:var(--card);
+  text-align:center;
+}
+.empty h3{ margin:0; font-size:16px; font-weight:700; }
+.empty p{ margin:0; font-size:13px; color:var(--quiet); }
+.empty-btn{
+  margin-top:6px;
+  min-height:44px;
+  padding:0 18px;
+  border:0;
+  border-radius:999px;
+  background:var(--key);
+  color:var(--on-key);
+  font-size:13.5px;
+  font-weight:600;
+  transition:transform .15s ease-out;
+}
+.empty-btn:active{ transform:scale(.97); }
+
+/* ── 하단 ───────────────────────────────── */
+.foot{
+  margin-top:22px;
+  padding:0 2px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:12px;
+}
+.ghost-btn{
+  min-height:44px;
+  padding:0 16px;
+  border:0;
+  border-radius:999px;
+  background:var(--card);
+  color:var(--text);
+  font-size:13.5px;
+  font-weight:600;
+  transition:transform .15s ease-out, opacity .15s ease-out;
+}
+.ghost-btn:active{ transform:scale(.97); }
+.ghost-btn:disabled{ opacity:.45; cursor:default; }
+.reset-confirm{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  padding:16px;
+  border-radius:var(--r-card);
+  background:var(--card);
+}
+.reset-confirm p{ margin:0; font-size:14px; line-height:1.5; }
+.reset-actions{ display:flex; gap:8px; }
+.btn{
+  flex:1;
+  min-height:44px;
+  padding:0 12px;
+  border:0;
+  border-radius:var(--r-part);
+  background:var(--fill);
+  color:var(--text);
+  font-size:14px;
+  font-weight:600;
+  transition:transform .15s ease-out;
+}
+.btn:active{ transform:scale(.97); }
+.btn.danger{ background:var(--key); color:var(--on-key); }
+.disclaimer{ margin:0; font-size:12px; line-height:1.55; color:var(--quiet); }
+
+/* ── 넓은 화면 ──────────────────────────── */
+@media (min-width:800px){
+  .wrap{
+    max-width:1120px;
+    padding-left:24px;
+    padding-right:24px;
+  }
+  .hero{ padding-top:calc(28px + env(safe-area-inset-top)); }
+  .hero h1{ font-size:30px; }
+  .summary{ max-width:560px; }
+  .controls{ margin:0; padding-left:0; padding-right:0; }
+  .controls-row{ flex-direction:row; align-items:center; gap:14px; }
+  .search{ flex:0 1 340px; }
+  .chips{
+    flex:1 1 auto;
+    flex-wrap:wrap;
+    overflow:visible;
+    gap:6px;
+    margin:0;
+    padding:0;
+  }
+  .chip{ padding:0 12px; }
+  #cards{
+    grid-template-columns:repeat(2, minmax(0,1fr));
+    gap:16px;
+    align-items:start;
+    margin-top:6px;
+  }
+  .card{ padding:20px 20px 18px; }
+}
+@media (min-width:800px) and (prefers-reduced-motion: no-preference){
+  .check-row:hover{ opacity:.94; }
+}
+@media (prefers-reduced-motion: reduce){
+  *{ transition:none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>카드 14장 혜택 체크리스트</h1>
+    <section class="summary" aria-labelledby="sumLabel">
+      <div class="sum-head">
+        <span class="sum-label" id="sumLabel">꼭 챙겨야 할 혜택</span>
+        <span class="sum-count"><b id="doneCount">0</b> / <span id="totalCount">0</span> 완료</span>
+      </div>
+      <div class="bar" id="bar" role="progressbar" aria-label="꼭 챙겨야 할 혜택 완료 진행률" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
+        <div class="bar-fill" id="barFill"></div>
+      </div>
+      <p class="hint" id="hint">누르면 완료 표시가 저장돼요</p>
+    </section>
+  </header>
+
+  <section class="controls" aria-label="검색과 필터">
+    <div class="controls-row">
+      <div class="search">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input id="q" type="search" placeholder="카드명·혜택·라운지·발렛·마일·호텔 검색" aria-label="혜택 검색" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <button type="button" class="clear" id="clearQ" aria-label="검색어 지우기" hidden>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="카드사 필터"></div>
+    </div>
+  </section>
+
+  <main id="cards">
+    <div class="empty" id="empty" hidden>
+      <h3 id="emptyTitle">조건에 맞는 카드가 없어요</h3>
+      <p id="emptyDesc">검색어나 필터를 바꿔 보세요.</p>
+      <button type="button" class="empty-btn" id="emptyReset">전체 보기</button>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <button type="button" class="ghost-btn" id="resetBtn">모든 체크 지우기</button>
+    <div class="reset-confirm" id="resetConfirm" hidden role="group" aria-label="체크 초기화 확인">
+      <p>체크 표시 <b id="resetCount">0</b>개를 모두 지울까요? 갱신월 메모는 그대로 남아요.</p>
+      <div class="reset-actions">
+        <button type="button" class="btn" id="resetCancel">취소</button>
+        <button type="button" class="btn danger" id="resetOk">모두 지우기</button>
+      </div>
+    </div>
+    <p class="disclaimer">카드사 안내 기준으로 정리한 내용이에요. 실제 조건과 기간은 카드사 앱·공지에서 한 번 더 확인하세요.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var CARDS = [
+    {
+      id:'hplat', group:'현대', issuer:'현대', alias:'현아플',
+      name:'현대 아멕스 더 플래티넘 Edition2',
+      fee:'본인 100만 원 · 가족 20만 원',
+      status:null,
+      monthly:'50만 원',
+      annual:'바우처 첫해 400만↑ · 2년차~ 3,600만↑',
+      caution:null,
+      items:[
+        { t:'연 85만 원 바우처 신청·사용', tag:'신청 필수', d:'트래블 20만×3·10만×1 / 패션·뷰티 5만×3 · 첫해 400만↑, 2년차~ 전년도 3,600만↑' },
+        { t:'The Lounge 앱 등록 · 전 세계 라운지 연 10회', d:'전월 50만↑' },
+        { t:'공항 리무진·공항철도 연 12회 이용', d:'전월 50만↑, 해당 카드 구매 50만↑ 항공권 e티켓 필요' },
+        { t:'Be My Guest 레스토랑 할인 연 3회', d:'월 1회, 전월 50만↑' }
+      ],
+      basic:[
+        '국내외 1,000원당 1MR (무한도)',
+        '해외·국내특급호텔·여행·항공사·골프·면세점 5MR (영역별 월 15,000MR)',
+        '공항·호텔 발렛 통합 월 5회',
+        '센츄리온 라운지 · 힐튼 골드 · 메리어트 골드 멤버십'
+      ]
+    },
+    {
+      id:'hgreen', group:'현대', issuer:'현대', alias:'현아그',
+      name:'현대 아멕스 그린 Edition2',
+      fee:'본인 15만 원 · 가족 5만 원',
+      status:null,
+      monthly:'50만 원',
+      annual:'바우처 첫해 100만↑ · 2년차~ 1,200만↑',
+      caution:null,
+      items:[
+        { t:'연 12만 원 바우처 신청·사용', tag:'신청 필수', d:'트래블 10만×1 / 패션·뷰티 2만×1 · 첫해 100만↑, 2년차~ 전년도 1,200만↑' },
+        { t:'The Lounge 앱 등록 · 전 세계 라운지 연 5회', d:'전월 50만↑' },
+        { t:'공항 리무진·공항철도 연 12회 이용', d:'전월 50만↑, 50만↑ 항공권 e티켓 필요' },
+        { t:'Be My Guest 레스토랑 할인 연 2회', d:'월 1회, 전월 50만↑' }
+      ],
+      basic:[
+        '국내외 1,000원당 1MR',
+        '해외·국내특급호텔·여행·항공사·골프·면세점 2MR (영역별 월 2,000MR)',
+        '공항·호텔 발렛 통합 월 5회'
+      ]
+    },
+    {
+      id:'ke1', group:'현대', issuer:'현대', alias:'현대 댄공 더 퍼스트',
+      name:'대한항공카드 the First Edition2',
+      fee:'80만 원 · 가족 20만 · Visa Infinite',
+      status:null,
+      monthly:'50만 원',
+      annual:'보너스 마일 연 3,600만↑ · 첫해 100만↑',
+      caution:null,
+      items:[
+        { t:'연간 보너스 3만 마일 챙기기', d:'연 3,600만↑ · 첫해 100만↑, 연회비 완납 다음 달 적립' },
+        { t:'대한항공 국제선 5만 원 할인쿠폰 4장 사용', d:'발급 즉시 / 매년 확정월 1일, 12개월 유효' },
+        { t:'The Lounge 앱 등록 · 전 세계 라운지 무제한', d:'본인, 전월 50만↑' }
+      ],
+      basic:[
+        '국내 1,000원당 1마일',
+        '대한항공 직판 5마일 (연 5만 한도)',
+        '해외·특급호텔·백화점·골프장 3마일 (영역별 월 6,000마일)',
+        '인천공항·특급호텔 발렛 통합 월 10회'
+      ]
+    },
+    {
+      id:'sid', group:'삼성', issuer:'삼성', alias:'삼성 티타늄 ID',
+      name:'THE iD. TITANIUM (아시아나)',
+      fee:'VISA 70만 원',
+      status:'신규중단·기존유지',
+      monthly:'기본적립 무실적 · 라운지·발렛 50만 원',
+      annual:'기프트 첫해 50만↑ / 2년차~ 600만↑ · 추가 마일 3,000만·6,000만↑',
+      caution:'대한항공·아시아나 합병에 따른 마일리지 전환 지급 여부·비율은 삼성카드·항공사 공지 기준 확인 필요.',
+      items:[
+        { t:'연간 기프트 1/2 신청 — FLIGHT(아시아나 2만 마일) 등', tag:'소멸 주의', d:'발급일 12개월 내 미신청 시 소멸 · 첫해 50만↑ / 2년차~ 전년도 600만↑' },
+        { t:'연간 기프트 2/2 신청 — 중복 선택 시 총 4만 마일', tag:'소멸 주의', d:'호텔 25만·골프 25만·신라면세점 27만 중 선택 가능' },
+        { t:'아시아나·기내면세 5만 원 할인 (1/2회)', d:'건별 30만↑, 전월실적 무관' },
+        { t:'아시아나·기내면세 5만 원 할인 (2/2회)', d:'월 1회·연 2회' },
+        { t:'The Lounge 앱 등록 · 공항 라운지 월 6·연 12회', d:'전월 50만↑' },
+        { t:'2년차~ 연간 추가 마일 확인', d:'연 3,000만↑ 5,000마일 / 6,000만↑ 10,000마일' }
+      ],
+      basic:[
+        '국내외 1,500원당 2마일 (무실적·무한도)',
+        '여행·골프·면세 +1마일, 아시아나·해외 +2마일 (전월 100만↑ 월 1,500 · 200만↑ 월 4,000)',
+        '비자 인피니트 발렛 (월 5회) · 다이닝 프리빌리지 (연 6회)'
+      ]
+    },
+    {
+      id:'smile', group:'삼성', issuer:'삼성', alias:'삼성 엔마일리지',
+      name:'& MILEAGE PLATINUM (스카이패스)',
+      fee:'국내 47,000원 · AMEX 49,000원',
+      status:null,
+      monthly:'적립 무실적 · 공항혜택 30만 원',
+      annual:null,
+      caution:null,
+      items:[
+        { t:'인천공항 마티나 라운지 연 2회 이용', d:'AMEX·전월 30만↑' },
+        { t:'아티제 1+1(연 6회) · 백미당(연 2회)', d:'AMEX·전월 30만↑, 실물카드 제시' }
+      ],
+      basic:[
+        '기본 1,000원당 1마일 (건당 반올림·무한도)',
+        '특별 2마일 (국내형: 백화점·주유·커피·편의점·택시 / 해외형: 해외, 앱에서 전환 가능, 추가분 월 2,000마일)',
+        '인천공항 발렛 무료 · 공항 커피 무료'
+      ]
+    },
+    {
+      id:'bev9', group:'KB국민', issuer:'KB국민', alias:'베브9',
+      name:'KB국민 BeV IX 대한항공',
+      fee:'VISA 100만 원',
+      status:'신규중단·기존유지',
+      monthly:'라운지 50만 원',
+      annual:null,
+      caution:null,
+      items:[
+        { t:'연 1회 쿠폰 4종 신청·사용', tag:'소멸 주의', d:'발급월 기준 1년 유효, 소급 불가 — 동반자 무료항공권 / 본인 좌석승급 / 하나투어 3인↑ 100만 할인 / 영화·공연 연 2회' },
+        { t:'The Lounge 공항 라운지 연 10회', d:'본인+동반 3인, 전월 50만↑' },
+        { t:'롯데호텔 객실 20~30% · F&B 10% · 발렛 월 5회', d:'실물 결제' }
+      ],
+      basic:[
+        '주 단위(토~금) 결제납부 금액별 1,500원당 1~2.3마일 (500만 이하 1 / 500~1,000만 2 / 1,000만 초과 2.3, 월 3만 마일 한도)'
+      ]
+    },
+    {
+      id:'kbplat', group:'KB국민', issuer:'KB국민', alias:'KB플래티늄',
+      name:'KB국민 플래티늄 계열',
+      fee:'약 10~12만 원 · 가족 무료',
+      status:'등급확인필요',
+      monthly:'30만 원',
+      annual:'차기년도 제휴연회비 면제 연 3,000만↑',
+      caution:null,
+      items:[
+        { t:'연 1회 쿠폰서비스 택1 신청', tag:'신청 필수', d:'14종 중 택1: 국내선 동반자 항공권, 상품권, 호텔 뷔페·객실, 영화·워터파크, 배민/해피콘 등 · 가온플래티늄 계열 제외' },
+        { t:'공항 라운지 · 인천공항·특급호텔 발렛', d:'전월 30만↑' }
+      ],
+      basic:[
+        '정확한 하위 카드명(스카이패스·와이즈·굿데이·가온 등)에 따라 기본 적립·할인 조건 상이'
+      ]
+    },
+    {
+      id:'kbheri', group:'KB국민', issuer:'KB국민', alias:'KB헤리티지',
+      name:'KB국민 HERITAGE 시리즈',
+      fee:'등급별 12.7만~200만 원',
+      status:'등급확인필요',
+      monthly:'라운지·발렛 50만 원',
+      annual:'등급별 쿠폰 600만~3,000만↑',
+      caution:null,
+      items:[
+        { t:'등급별 연 1회 쿠폰 신청', tag:'소멸 주의', d:'Classic 8~10만[600만↑] / Smart 15만[600만↑] / Reserve 골프 60만·호텔 멤버십[2,000만↑] / Exclusive 2종 150만+[3,000만↑]' },
+        { t:'The Lounge 공항 라운지 이용', d:'전월 50만↑ · Classic 연 2~3회 / Smart 연 10회+국내 3회 / Reserve 연 9회·동반 2인 / Exclusive 월 10회·동반 3인' }
+      ],
+      basic:[
+        '호텔·공항 발렛 (전월 50만↑, Reserve·Exclusive는 롯데호텔 발렛 월 5회 포함)'
+      ]
+    },
+    {
+      id:'kbbiz', group:'KB국민', issuer:'KB국민', alias:'KB비즈티타늄',
+      name:'탄탄대로 Biz 티타늄',
+      fee:null,
+      status:'신규·갱신중단',
+      monthly:'혜택 40만 원 · 티타늄 30만 원',
+      annual:null,
+      caution:'Biz Favorite 혜택 받은 결제건은 전월실적에서 통째로 제외!',
+      items:[
+        { t:'실적 계산 확인 — Favorite 제외 후 40만 원 유지', tag:'주의', d:'Favorite 혜택 받은 결제건은 전월실적에서 통째로 빠져요' },
+        { t:'마티나 라운지 연 2회 · 공항/호텔 발렛', d:'전월 30만↑' }
+      ],
+      basic:[
+        'Favorite: 주유 리터당 110~120점 / 대형마트·6대 인터넷쇼핑 15%, 월 1.5~2만점',
+        'Basic: 운영지원·4대보험·통신·전기·수도·SK행복스토어/플러스O2O 각 10%, 각 1만점'
+      ]
+    },
+    {
+      id:'shace', group:'신한', issuer:'신한', alias:'신한 에블라',
+      name:'The ACE BLUE LABEL',
+      fee:'UPI 70만 · VISA 70.5만 원 (가족 10만)',
+      status:'신규·연장중단',
+      monthly:'30만 원',
+      annual:'Gift Option 첫해 50만↑ / 2년차~ 600만↑',
+      caution:null,
+      items:[
+        { t:'Gift Option 연 1회 택1 신청 (1566-8357)', tag:'신청 필수', d:'첫해 50만↑ / 2년차~ 전년도 600만↑ — 호텔 멤버십 / 동남아·중국·일본 동반자 항공권 / 해외호텔 최대 2박 US$250/박' },
+        { t:'Premium Box 3회 신청 (1/3 · 2/3 · 3/3)', d:'월 1·연 3회, 전월 30만↑ — 클럽 라운지 Access / 호텔 스파 10만 할인 / 골프공 1더즌' },
+        { t:'PP·LoungeKey 공항 라운지 이용', d:'VISA, 전월 30만↑' },
+        { t:'샤롯데관 1+1 (연 3회) · 폴바셋 월 2회', d:'전월 30만↑' }
+      ],
+      basic:[
+        '대한항공 1,500원당 1마일 (아시아나 1,000원당 1마일)',
+        '분기 1,000만↑ 보너스 25,000P',
+        '병원·치과·한의원 10% (월 3만·연 20만)',
+        'JDC 면세점 8%'
+      ]
+    },
+    {
+      id:'shmar', group:'신한', issuer:'신한', alias:'신한 메리어트',
+      name:'메리어트 본보이™ 더 베스트',
+      fee:'국내 26.4만 · VISA 26.7만 원 (가족 5만)',
+      status:null,
+      monthly:'특별적립·조식·라운지 30만 원',
+      annual:'무료숙박 청구주기 100만↑ · 보너스 1,000만/2,000만↑',
+      caution:null,
+      items:[
+        { t:'연 1회 무료 숙박권 (35,000P 이하 호텔)', d:'청구주기 내 100만↑ + 연회비 완납 시 자동 부여, 12개월 유효' },
+        { t:'국내 메리어트 조식 5만 원 할인 (연 2회)', d:'전월 30만↑, 건별 5만↑' },
+        { t:'The Lounge 공항 라운지 연 4회', d:'동반 1인 가능, 전월 30만↑' },
+        { t:'보너스 포인트 조건 확인', d:'연회비 주기 내 1,000만↑ 5,000P / 2,000만↑ 추가 10,000P' }
+      ],
+      basic:[
+        '골드 엘리트 자동 부여 + 매년 10 숙박 크레딧 (연 6,000만↑ 시 플래티늄 엘리트)',
+        '국내 1,000원당 1P / 해외·항공·택시·카페 3P / 메리어트 호텔 5P'
+      ]
+    },
+    {
+      id:'shgs', group:'신한', issuer:'신한', alias:null,
+      name:'신한 GS ALL',
+      fee:'국내 15,000원 · VISA 18,000원',
+      status:null,
+      monthly:'40만 원 (GS Pay 2% 추가는 무실적)',
+      annual:null,
+      caution:null,
+      items:[
+        { t:'GS Pay 카드 등록 (추가 2% 적립용)', d:'무실적, 월 5천P' }
+      ],
+      basic:[
+        'GS25 10% / GS SHOP·GS THE FRESH 5% (통합 월 2만P·일 1만P, 건당 GS25 5천원↑·나머지 1만원↑)',
+        '그 외 국내외 0.1%'
+      ]
+    },
+    {
+      id:'wskt', group:'우리·롯데', issuer:'우리카드', alias:'우리 SKT',
+      name:'SKT 우리카드+',
+      fee:'국내·UPI 1만 · Master 1.5만 원',
+      status:'신규중단·기존유지',
+      monthly:'30만 원',
+      annual:null,
+      caution:null,
+      items:[
+        { t:'SKT 통신요금 자동납부 연결 확인', tag:'자동납부 필수', d:'일반결제 제외 — 30만↑ 10,000 / 70만↑ 15,000 / 100만↑ 20,000, T라이트할부 시 +1,000~3,000원' }
+      ],
+      basic:[
+        '놀이공원 50% (연 10회) · 영화 3,000원 (연 10회)',
+        '패밀리레스토랑 10% (월 2회) · 할리스·엔제리너스 20% (월 2회)'
+      ]
+    },
+    {
+      id:'lotte', group:'우리·롯데', issuer:'롯데카드', alias:null,
+      name:'롯데스카이패스',
+      fee:'디지로카·아멕스 20,000원 · 플래티늄(위버스카이) 19.5~20만 원',
+      status:'등급확인필요',
+      monthly:'디지로카·아멕스 무실적 · The Lounge 50만 원',
+      annual:null,
+      caution:null,
+      items:[
+        { t:'플래티늄 보유 시: 연 1회 스페셜기프트 택1 신청', d:'롯데상품권 8만 / 호텔·면세 10만 / 국내선 동반자 항공권 등' },
+        { t:'디지로카 보유 시: The Lounge 연 2회', d:'전월 50만↑' }
+      ],
+      basic:[
+        '디지로카·아멕스 기본 무실적·무제한 (국내 1,000원당 1마일, 해외 2마일, 국세·지방세도 적립 가능)'
+      ]
+    }
+  ];
+
+  var CHIPS = [
+    { key:'all', label:'전체' },
+    { key:'incomplete', label:'미완료만' },
+    { key:'현대', label:'현대' },
+    { key:'삼성', label:'삼성' },
+    { key:'KB국민', label:'KB국민' },
+    { key:'신한', label:'신한' },
+    { key:'우리·롯데', label:'우리·롯데' }
+  ];
+
+  var CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  var ALERT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.5h.01"/></svg>';
+
+  var cardsEl = document.getElementById('cards');
+  var emptyEl = document.getElementById('empty');
+  var emptyTitle = document.getElementById('emptyTitle');
+  var emptyDesc = document.getElementById('emptyDesc');
+  var emptyReset = document.getElementById('emptyReset');
+  var chipsEl = document.getElementById('chips');
+  var qInput = document.getElementById('q');
+  var clearQ = document.getElementById('clearQ');
+  var doneCountEl = document.getElementById('doneCount');
+  var totalCountEl = document.getElementById('totalCount');
+  var barEl = document.getElementById('bar');
+  var barFillEl = document.getElementById('barFill');
+  var hintEl = document.getElementById('hint');
+  var resetBtn = document.getElementById('resetBtn');
+  var resetConfirm = document.getElementById('resetConfirm');
+  var resetCancel = document.getElementById('resetCancel');
+  var resetOk = document.getElementById('resetOk');
+  var resetCountEl = document.getElementById('resetCount');
+
+  var state = {};
+  var cardEls = {};
+  var chipCounts = {};
+  var filter = 'all';
+  var query = '';
+
+  function read(k){
+    try { return window.localStorage.getItem(k); } catch (e) { return null; }
+  }
+  function write(k, v){
+    try { window.localStorage.setItem(k, v); } catch (e) {}
+  }
+  function del(k){
+    try { window.localStorage.removeItem(k); } catch (e) {}
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(ch){
+      return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[ch];
+    });
+  }
+  function tagClass(tag){
+    return (tag === '신청 필수' || tag === '자동납부 필수') ? 'must' : 'warn';
+  }
+  function buildHay(c){
+    var parts = [ c.issuer || '', c.group || '', c.alias || '', c.name || '', c.fee || '', c.status || '', c.monthly || '', c.annual || '', c.caution || '' ];
+    c.items.forEach(function(it){ parts.push(it.t || '', it.tag || '', it.d || ''); });
+    (c.basic || []).forEach(function(b){ parts.push(b); });
+    return parts.join(' ').toLowerCase().replace(/\s+/g, ' ');
+  }
+  function isCardIncomplete(c){
+    return state[c.id].checked.some(function(v){ return !v; });
+  }
+
+  CARDS.forEach(function(c){
+    c.hay = buildHay(c);
+    state[c.id] = { checked: c.items.map(function(){ return false; }) };
+  });
+
+  // ── 카드 렌더링 ──
+  var emptyNode = emptyEl;
+  CARDS.forEach(function(c){
+    var art = document.createElement('article');
+    art.className = 'card';
+    art.setAttribute('aria-labelledby', 'name_' + c.id);
+
+    var metaBits = '<span class="issuer">' + esc(c.issuer) + '</span>';
+    if (c.alias) metaBits += '<span class="alias">' + esc(c.alias) + '</span>';
+    if (c.status) metaBits += '<span class="badge ' + (c.status.indexOf('확인') !== -1 ? 'check' : 'stop') + '">' + esc(c.status) + '</span>';
+
+    var itemsHtml = '';
+    c.items.forEach(function(it, i){
+      var itemId = c.id + '_' + (i + 1);
+      var tagHtml = it.tag ? '<span class="tag ' + tagClass(it.tag) + '">' + esc(it.tag) + '</span>' : '';
+      var subHtml = it.d ? '<span class="sub">' + esc(it.d) + '</span>' : '';
+      var subline = (tagHtml || subHtml) ? '<span class="check-subline">' + tagHtml + subHtml + '</span>' : '';
+      itemsHtml += '<li>' +
+        '<label class="check-row" data-item="' + itemId + '">' +
+          '<input class="chk" type="checkbox" data-chk="' + itemId + '">' +
+          '<span class="check-body">' +
+            '<span class="check-title">' + esc(it.t) + '</span>' +
+            subline +
+          '</span>' +
+        '</label>' +
+      '</li>';
+    });
+
+    var basicHtml = '';
+    if (c.basic && c.basic.length) {
+      basicHtml = '<details class="basic">' +
+        '<summary><span>적립·기본 혜택</span>' + CHEV + '</summary>' +
+        '<ul class="benefits">' + c.basic.map(function(b){ return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' +
+      '</details>';
+    }
+
+    var html = '';
+    html += '<div class="card-top">' +
+      '<h2 class="card-name" id="name_' + c.id + '">' + esc(c.name) + '</h2>' +
+      '<span class="prog" aria-label="체크 진행"></span>' +
+    '</div>';
+    html += '<p class="card-meta">' + metaBits + '</p>';
+    if (c.fee) html += '<p class="fee">연회비 ' + esc(c.fee) + '</p>';
+    html += '<dl class="spend">';
+    if (c.monthly) html += '<dt>전월 실적</dt><dd>' + esc(c.monthly) + '</dd>';
+    if (c.annual) html += '<dt>연간 기준</dt><dd>' + esc(c.annual) + '</dd>';
+    html += '</dl>';
+    if (c.caution) html += '<p class="caution">' + ALERT + '<span>' + esc(c.caution) + '</span></p>';
+    html += '<h3 class="sec-label">꼭 챙겨야 할 신청·선택형 혜택</h3>';
+    html += '<ul class="checks">' + itemsHtml + '</ul>';
+    html += basicHtml;
+    html += '<div class="note-field">' +
+      '<label class="note-label" for="note_' + c.id + '">갱신월 메모</label>' +
+      '<input class="note-input" id="note_' + c.id + '" type="text" data-note="' + c.id + '" placeholder="예: 5월 발급 / 2027-04까지" maxlength="80" autocomplete="off" enterkeyhint="done">' +
+    '</div>';
+
+    art.innerHTML = html;
+    cardsEl.insertBefore(art, emptyNode);
+    cardEls[c.id] = art;
+
+    // 저장된 체크 상태 불러오기 (로드 시 저장하지 않음)
+    var inputs = art.querySelectorAll('.chk');
+    Array.prototype.forEach.call(inputs, function(input, i){
+      var key = 'chk_' + input.getAttribute('data-chk');
+      var on = read(key) === '1';
+      state[c.id].checked[i] = on;
+      input.checked = on;
+      if (on) input.closest('.check-row').classList.add('done');
+
+      input.addEventListener('change', function(){
+        var nowOn = input.checked;
+        state[c.id].checked[i] = nowOn;
+        write(key, nowOn ? '1' : '0');
+        input.closest('.check-row').classList.toggle('done', nowOn);
+        updateAll();
+      });
+    });
+
+    // 갱신월 메모 불러오기/저장
+    var noteInput = art.querySelector('.note-input');
+    var savedNote = read('note_' + c.id);
+    if (savedNote !== null) noteInput.value = savedNote;
+    noteInput.addEventListener('input', function(){
+      write('note_' + c.id, noteInput.value);
+    });
+  });
+
+  // ── 필터 칩 ──
+  CHIPS.forEach(function(ch){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.setAttribute('data-filter', ch.key);
+    b.setAttribute('aria-pressed', ch.key === filter ? 'true' : 'false');
+    var lbl = document.createElement('span');
+    lbl.textContent = ch.label;
+    var n = document.createElement('span');
+    n.className = 'n';
+    var count;
+    if (ch.key === 'all') count = CARDS.length;
+    else if (ch.key === 'incomplete') count = CARDS.filter(isCardIncomplete).length;
+    else count = CARDS.filter(function(c){ return c.group === ch.key; }).length;
+    n.textContent = '(' + count + ')';
+    b.appendChild(lbl);
+    b.appendChild(n);
+    b.addEventListener('click', function(){ setFilter(ch.key); });
+    chipsEl.appendChild(b);
+    if (ch.key === 'incomplete') chipCounts.incomplete = n;
+  });
+
+  function setFilter(key){
+    filter = key;
+    Array.prototype.forEach.call(chipsEl.children, function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-filter') === key ? 'true' : 'false');
+    });
+    applyFilter();
+  }
+
+  function applyFilter(){
+    var q = query.trim().toLowerCase();
+    var words = q ? q.split(/\s+/) : [];
+    var visible = 0;
+    CARDS.forEach(function(c){
+      var fOk;
+      if (filter === 'incomplete') fOk = isCardIncomplete(c);
+      else if (filter === 'all') fOk = true;
+      else fOk = (c.group === filter);
+      var qOk = true;
+      for (var i = 0; i < words.length; i++) {
+        if (c.hay.indexOf(words[i]) === -1) { qOk = false; break; }
+      }
+      var show = fOk && qOk;
+      cardEls[c.id].hidden = !show;
+      if (show) visible++;
+    });
+    if (visible === 0) {
+      emptyEl.hidden = false;
+      if (words.length) {
+        emptyTitle.textContent = '검색 결과가 없어요';
+        emptyDesc.textContent = '다른 단어로 찾아보거나 필터를 전체로 바꿔 보세요.';
+      } else if (filter === 'incomplete') {
+        emptyTitle.textContent = '미완료 카드가 없어요';
+        emptyDesc.textContent = '지금 보이는 카드의 혜택을 모두 체크했어요.';
+      } else {
+        emptyTitle.textContent = '표시할 카드가 없어요';
+        emptyDesc.textContent = '필터나 검색어를 바꿔 보세요.';
+      }
+    } else {
+      emptyEl.hidden = true;
+    }
+  }
+
+  function updateAll(){
+    var done = 0, total = 0;
+    CARDS.forEach(function(c){
+      var st = state[c.id];
+      var d = 0;
+      st.checked.forEach(function(v){ if (v) d++; });
+      done += d;
+      total += c.items.length;
+      var prog = cardEls[c.id].querySelector('.prog');
+      if (d === c.items.length) {
+        prog.textContent = '완료';
+        prog.classList.add('is-done');
+      } else {
+        prog.textContent = d + '/' + c.items.length;
+        prog.classList.remove('is-done');
+      }
+    });
+    doneCountEl.textContent = String(done);
+    totalCountEl.textContent = String(total);
+    barFillEl.style.width = (total ? (done / total * 100) : 0) + '%';
+    barEl.setAttribute('aria-valuenow', String(done));
+    barEl.setAttribute('aria-valuemax', String(total));
+    barEl.setAttribute('aria-valuetext', total + '개 중 ' + done + '개 완료');
+    if (total > 0 && done === total) hintEl.textContent = '꼭 챙겨야 할 혜택을 모두 체크했어요.';
+    else hintEl.textContent = '누르면 완료 표시가 저장돼요';
+
+    var inc = CARDS.filter(isCardIncomplete).length;
+    if (chipCounts.incomplete) chipCounts.incomplete.textContent = '(' + inc + ')';
+    resetCountEl.textContent = String(done);
+    resetBtn.disabled = (done === 0);
+    applyFilter();
+  }
+
+  // ── 검색 ──
+  qInput.addEventListener('input', function(){
+    query = qInput.value;
+    clearQ.hidden = (query.length === 0);
+    applyFilter();
+  });
+  clearQ.addEventListener('click', function(){
+    qInput.value = '';
+    query = '';
+    clearQ.hidden = true;
+    applyFilter();
+    qInput.focus();
+  });
+  emptyReset.addEventListener('click', function(){
+    qInput.value = '';
+    query = '';
+    clearQ.hidden = true;
+    setFilter('all');
+  });
+
+  // ── 초기화 (페이지 내 인라인 확인) ──
+  resetBtn.addEventListener('click', function(){
+    resetConfirm.hidden = false;
+    resetBtn.hidden = true;
+    resetCancel.focus();
+  });
+  resetCancel.addEventListener('click', function(){
+    resetConfirm.hidden = true;
+    resetBtn.hidden = false;
+    resetBtn.focus();
+  });
+  resetOk.addEventListener('click', function(){
+    CARDS.forEach(function(c){
+      c.items.forEach(function(_, i){
+        var itemId = c.id + '_' + (i + 1);
+        del('chk_' + itemId);
+      });
+      state[c.id].checked = c.items.map(function(){ return false; });
+      Array.prototype.forEach.call(cardEls[c.id].querySelectorAll('.chk'), function(input){
+        input.checked = false;
+        input.closest('.check-row').classList.remove('done');
+      });
+    });
+    resetConfirm.hidden = true;
+    resetBtn.hidden = false;
+    updateAll();
+  });
+
+  totalCountEl.textContent = String(CARDS.reduce(function(n, c){ return n + c.items.length; }, 0));
+  updateAll();
+})();
+</script>
+</body>
+</html>
